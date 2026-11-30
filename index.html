@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Garden for You</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+</head><body>
+<div id="bg"></div>
+<canvas id="cv"></canvas>
+
+<section id="s1" class="scr on">
+  <h1>A Little Garden for You</h1>
+  <p>Có một khu vườn nhỏ đang chờ bạn.<br>Hãy nhập ngày sinh để bước vào nhé.</p>
+  <div class="panel">
+    <input id="dob" type="date" aria-label="Ngày sinh">
+    <button id="go">Bước vào khu vườn</button>
+    <div id="msg" role="alert"></div>
+  </div>
+</section>
+
+<section id="s2" class="scr">
+  <p>Một món quà đang chờ bạn</p>
+  <img id="box" src="images/gift.jpg" alt="Hộp quà, chạm để mở">
+  <p>Chạm để mở</p>
+</section>
+
+<section id="s3" class="scr">
+  <div class="card" id="card"><div class="in">
+    <div class="f">
+      <h2>Chúc mừng sinh nhật cậu!</h2>
+      <p>Mong tuổi mới mang đến thật nhiều niềm vui, bình an và những điều tốt đẹp. Mong mỗi ngày của bạn đều nở rộ như những bông cẩm tú cầu, luôn có người yêu thương, trân trọng và cùng nhau tạo nên những kỷ niệm thật đẹp. Chúc cậu luôn hạnh phúc và giữ mãi nụ cười của mình, cũng chúc cậu ngày càng xinh đẹp thông minh hơn nha.Mong cậu gặp những điều tốt đẹp nhất</p>
+    </div>
+    <div class="b">
+      <h2>Lời nhắn bí mật</h2>
+      <p>Cảm ơn vì đã xuất hiện bên cạnh tớ cảm ơn cậu vì tất cả những cả.</p>
+    </div>
+  </div></div>
+  <div id="end">
+    <p>Mong tuổi mới của bạn dịu dàng và rực rỡ như một khu vườn đang nở hoa.</p>
+    <div><button id="flip">Lật thiệp</button> <button id="again">Phát lại</button></div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body></html>

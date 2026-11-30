@@ -1,0 +1,55 @@
+:root{--blue:#A9C8E8;--pink:#F3B8D0;--lav:#D8DDF4;--cream:#FFF7F8;--ink:#788BB8;--rose:#E8C9D8;--txt:#6b6a85;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--cream),var(--lav));font-family:"Noto Serif","Times New Roman",serif;color:var(--txt);overflow:hidden}
+#bg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1.2s;overflow:hidden}
+#bg::before{content:"";position:absolute;inset:0;background:url(images/petals.jpg) center/cover;animation:kb 25s ease-in-out infinite alternate}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 82%,rgba(243,184,208,.4),transparent 45%),radial-gradient(circle at 82% 18%,rgba(169,200,232,.4),transparent 45%),linear-gradient(rgba(35,40,95,.78),rgba(75,45,105,.7));box-shadow:inset 0 0 180px rgba(20,20,60,.65)}
+.bk{position:absolute;bottom:-12vh;z-index:1;border-radius:50%;filter:blur(3px);mix-blend-mode:screen;animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(0);opacity:0}15%{opacity:.55}to{transform:translateY(-115vh);opacity:0}}
+@keyframes kb{to{transform:scale(1.12)}}
+#bg.on{opacity:1}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .9s;z-index:2}
+.scr.on{opacity:1;pointer-events:auto}
+#s1,#s2{overflow:hidden}
+#s1::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(255,247,248,.5),rgba(255,247,248,.5)),url(images/garden.jpg) center/cover;animation:kb 25s ease-in-out infinite alternate}
+#s2::before{content:"";position:absolute;inset:-5%;z-index:-1;background:url(images/gift.jpg) center/cover;filter:blur(28px) saturate(1.1);opacity:.75}
+#s3{z-index:4}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+h1{color:var(--ink);font-size:clamp(1.8rem,7vw,3rem);margin:0;text-shadow:0 2px 12px #fff}
+p{margin:0;line-height:1.6}
+#s1 p,#s2>p{color:var(--ink);text-shadow:0 1px 8px #fff}
+.panel{background:rgba(234,240,250,.93);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;width:min(88vw,360px);box-shadow:0 8px 24px rgba(120,139,184,.25)}
+input{padding:12px;border:2px solid var(--lav);border-radius:14px;background:#fff;font-size:1rem;color:var(--txt);font-family:inherit}
+button{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:1rem;font-family:inherit;cursor:pointer;min-height:44px;text-shadow:0 1px 2px rgba(120,139,184,.5)}
+#msg{color:#c2678f;min-height:1.2em;font-size:.9rem}
+
+#box{width:min(80vw,46vh,440px);border-radius:28px;cursor:pointer;box-shadow:0 10px 30px rgba(120,139,184,.3);transition:transform .8s,opacity .8s,filter .8s}
+#box.shake{animation:sh .15s 6}
+#box.open{transform:scale(1.15);opacity:0;filter:brightness(1.5)}
+@keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+
+.card{width:min(92vw,900px,calc((100vh - 200px)*1.4));aspect-ratio:728/520;perspective:1000px;opacity:0;transform:scale(.85);transition:opacity 1s,transform 1s}
+.card.show{opacity:1;transform:none}
+.in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto;box-shadow:0 10px 30px rgba(120,139,184,.3)}
+.f{background:url(images/card.jpg) center/100% 100%;padding:8% 6% 8% 44%;text-align:left}
+.f h2{font-size:clamp(1rem,2.4vw,2rem)}
+.f p{font-size:clamp(.7rem,1.5vw,1.2rem);line-height:1.5}
+.b{background:var(--cream);border:4px solid var(--rose);padding:20px;transform:rotateY(180deg);text-align:center}
+h2{color:var(--ink);margin:0}
+#end{opacity:0;transition:opacity 1s;display:flex;flex-direction:column;gap:10px;align-items:center}
+#end.show{opacity:1}
+#end p{color:#fff;text-shadow:0 0 14px rgba(243,184,208,.9)}
+/* ẩn thanh cuộn nhưng vẫn cuộn được bằng ngón tay nếu chữ dài */
+.f,.b{scrollbar-width:none}
+.f::-webkit-scrollbar,.b::-webkit-scrollbar{display:none}
+
+/* thu nhỏ chữ một chút để lời chúc nằm gọn trong thiệp, tránh bó hoa */
+.f{padding:6% 5% 6% 48%}
+.f h2{font-size:clamp(1rem,2vw,1.7rem);line-height:1.3}
+.f p{font-size:clamp(.7rem,1.2vw,1.15rem);line-height:1.45}
+/* đẩy chữ ra xa bó hoa, xếp từ trên xuống */
+.f{padding:6% 4% 6% 56%;justify-content:flex-start}
+.f h2{font-size:clamp(.9rem,1.7vw,1.5rem)}
+.f p{font-size:clamp(.6rem,1.05vw,1rem);line-height:1.45}
