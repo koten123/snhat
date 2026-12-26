@@ -23,33 +23,42 @@ input{padding:12px;border:2px solid var(--lav);border-radius:14px;background:#ff
 button{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:1rem;font-family:inherit;cursor:pointer;min-height:44px;text-shadow:0 1px 2px rgba(120,139,184,.5)}
 #msg{color:#c2678f;min-height:1.2em;font-size:.9rem}
 
-#box{width:min(80vw,46vh,440px);border-radius:28px;cursor:pointer;box-shadow:0 10px 30px rgba(120,139,184,.3);transition:transform .8s,opacity .8s,filter .8s}
+#box{width:min(80vw,46vh,440px);border-radius:28px;cursor:pointer;box-shadow:0 24px 50px rgba(80,90,150,.45);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));animation:bob 3.5s ease-in-out infinite;transition:transform .25s,opacity .8s,filter .8s}
+@keyframes bob{50%{translate:0 -10px}}
 #box.shake{animation:sh .15s 6}
 #box.open{transform:scale(1.15);opacity:0;filter:brightness(1.5)}
 @keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 
-.card{width:min(92vw,900px,calc((100vh - 200px)*1.4));aspect-ratio:728/520;perspective:1000px;opacity:0;transform:scale(.85);transition:opacity 1s,transform 1s}
-.card.show{opacity:1;transform:none}
+.card{width:min(92vw,900px,calc((100vh - 200px)*1.4));aspect-ratio:728/520;perspective:1000px;opacity:0;scale:.85;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity 1s,scale 1s,transform .2s}
+.card.show{opacity:1;scale:1}
 .in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
 .flip .in{transform:rotateY(180deg)}
 .f,.b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto;box-shadow:0 10px 30px rgba(120,139,184,.3)}
-.f{background:url(images/card.jpg) center/100% 100%;padding:8% 6% 8% 44%;text-align:left}
-.f h2{font-size:clamp(1rem,2.4vw,2rem)}
-.f p{font-size:clamp(.7rem,1.5vw,1.2rem);line-height:1.5}
+.f{background:url(images/card.jpg) center/100% 100%;padding:6% 4% 6% 56%;text-align:left;justify-content:flex-start;scrollbar-width:none}
+.b{scrollbar-width:none}
+.f::-webkit-scrollbar,.b::-webkit-scrollbar{display:none}
+.f h2{font-size:clamp(.9rem,1.7vw,1.5rem);line-height:1.3}
+.f p{font-size:clamp(.6rem,1.05vw,1rem);line-height:1.45}
 .b{background:var(--cream);border:4px solid var(--rose);padding:20px;transform:rotateY(180deg);text-align:center}
 h2{color:var(--ink);margin:0}
 #end{opacity:0;transition:opacity 1s;display:flex;flex-direction:column;gap:10px;align-items:center}
 #end.show{opacity:1}
 #end p{color:#fff;text-shadow:0 0 14px rgba(243,184,208,.9)}
-/* ẩn thanh cuộn nhưng vẫn cuộn được bằng ngón tay nếu chữ dài */
-.f,.b{scrollbar-width:none}
-.f::-webkit-scrollbar,.b::-webkit-scrollbar{display:none}
 
-/* thu nhỏ chữ một chút để lời chúc nằm gọn trong thiệp, tránh bó hoa */
-.f{padding:6% 5% 6% 48%}
-.f h2{font-size:clamp(1rem,2vw,1.7rem);line-height:1.3}
-.f p{font-size:clamp(.7rem,1.2vw,1.15rem);line-height:1.45}
-/* đẩy chữ ra xa bó hoa, xếp từ trên xuống */
-.f{padding:6% 4% 6% 56%;justify-content:flex-start}
-.f h2{font-size:clamp(.9rem,1.7vw,1.5rem)}
-.f p{font-size:clamp(.6rem,1.05vw,1rem);line-height:1.45}
+/* ô nhập ngày sinh: 3 ô số, dùng được trên mọi trình duyệt và điện thoại */
+html{-webkit-text-size-adjust:100%}
+.dob{display:flex;gap:8px}
+.dob input{flex:1;min-width:0;text-align:center;min-height:48px;box-sizing:border-box}
+#yy{flex:1.5}
+
+/* điện thoại: thiệp xếp dọc, ảnh hoa ở trên, chữ ở dưới */
+@media(max-width:700px){
+  .scr{gap:10px;padding:14px}
+  .card{width:92vw;aspect-ratio:auto;height:min(calc(92vw*.714 + 210px),66vh)}
+  .f{background:url(images/card.jpg) top center/100% auto no-repeat,var(--cream);padding:calc(92vw*.714 + 6px) 6% 4%;justify-content:flex-start}
+  .f h2{font-size:1.05rem}
+  .f p{font-size:.8rem;line-height:1.45}
+  #end{gap:8px}
+  #end p{font-size:.85rem;padding:0 8px}
+  button{padding:11px 20px}
+}
